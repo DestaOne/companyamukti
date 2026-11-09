@@ -4,6 +4,14 @@
 @source '../../storage/framework/views/*.php';
 
 @theme {
+    --color-brand-50: #fdf0f0;
+    --color-brand-100: #fbdcdd;
+    --color-brand-600: #e0484e;
+    --color-brand-700: #c23339;
+    --color-navy-500: #5b82a8;
+    --color-navy-700: #34506b;
+    --color-navy-900: #1f3447;
+
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
