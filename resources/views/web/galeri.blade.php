@@ -1,20 +1,9 @@
-@php
-    // 'class' mengatur ukuran tile pada bento grid (4 kolom di desktop)
-    $photos = [
-        ['src' => 'images/galeri/01.jpg', 'full' => 'images/galeri/full/01.jpg', 'title' => 'Makanan & Minuman', 'class' => 'col-span-2 md:row-span-2'],
-        ['src' => 'images/galeri/02.jpg', 'full' => 'images/galeri/full/02.jpg', 'title' => 'Pakaian', 'class' => ''],
-        ['src' => 'images/galeri/03.jpg', 'full' => 'images/galeri/full/03.jpg', 'title' => 'Alas Kaki', 'class' => ''],
-        ['src' => 'images/galeri/04.jpg', 'full' => 'images/galeri/full/04.jpg', 'title' => 'Gudang & Persediaan', 'class' => 'col-span-2'],
-        ['src' => 'images/galeri/05.jpg', 'full' => 'images/galeri/full/05.jpg', 'title' => 'Furnitur', 'class' => 'md:row-span-2'],
-        ['src' => 'images/galeri/06.jpg', 'full' => 'images/galeri/full/06.jpg', 'title' => 'Buah Segar', 'class' => 'col-span-2'],
-        ['src' => 'images/galeri/07.jpg', 'full' => 'images/galeri/full/07.jpg', 'title' => 'Perangkat Audio', 'class' => ''],
-        ['src' => 'images/galeri/08.jpg', 'full' => 'images/galeri/full/08.jpg', 'title' => 'Toko Kami', 'class' => 'col-span-2'],
-        ['src' => 'images/galeri/09.jpg', 'full' => 'images/galeri/full/09.jpg', 'title' => 'Komputer & Aksesori', 'class' => 'col-span-2 md:col-span-1'],
-    ];
-@endphp
+@extends('layouts.public', ['transparentNav' => true])
 
-<x-layouts.app title="Galeri" transparent-nav>
-    <x-hero
+@section('title', 'Galeri')
+
+@section('content')
+    <x-web.hero
         height="min-h-svh"
         under-nav
         title="Galeri Amukti Bumi"
@@ -22,25 +11,25 @@
         image="{{ asset('images/hero-galeri.jpg') }}" />
 
     <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6 md:py-24">
-        <div class="grid grid-flow-dense auto-rows-[10rem] grid-cols-2 gap-3 sm:auto-rows-[12rem] md:auto-rows-[14rem] md:grid-cols-4 md:gap-4">
+        <x-web.gallery-grid>
             @foreach ($photos as $photo)
-                <button type="button" data-lightbox-trigger data-full="{{ asset($photo['full']) }}" data-title="{{ $photo['title'] }}"
-                        aria-label="Perbesar foto {{ $photo['title'] }}"
-                        class="group relative cursor-zoom-in overflow-hidden bg-stone-200 text-left {{ $photo['class'] }}">
-                    <img src="{{ asset($photo['src']) }}" alt="{{ $photo['title'] }}" loading="lazy"
+                <button type="button" data-lightbox-trigger data-full="{{ $photo->full_url }}" data-title="{{ $photo->title }}"
+                        aria-label="Perbesar foto {{ $photo->title }}"
+                        class="group relative cursor-zoom-in overflow-hidden bg-stone-200 text-left {{ $photo->tile_class }}">
+                    <img src="{{ $photo->image_url }}" alt="{{ $photo->title }}" loading="lazy"
                          class="size-full object-cover transition-transform duration-700 group-hover:scale-105">
                     <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-900/85 to-transparent p-4 pt-12 text-sm font-semibold uppercase tracking-widest text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-                        {{ $photo['title'] }}
+                        {{ $photo->title }}
                     </span>
                     <span class="absolute right-3 top-3 flex size-9 items-center justify-center bg-white text-navy-900 opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100" aria-hidden="true">
                         <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6" /><path d="m20 20-4.5-4.5M11 8.5v5M8.5 11h5" /></svg>
                     </span>
                 </button>
             @endforeach
-        </div>
+        </x-web.gallery-grid>
     </section>
 
-    <x-cta title="Siap bekerja sama dengan Amukti Bumi?" image="{{ asset('images/cta.jpg') }}" />
+    <x-web.cta title="Siap bekerja sama dengan Amukti Bumi?" image="{{ asset('images/cta.jpg') }}" />
     {{-- Pratinjau foto: zoom 100-300%, geser dengan drag --}}
     <div data-lightbox class="fixed inset-0 z-[100] hidden bg-black/90" role="dialog" aria-modal="true" aria-label="Pratinjau foto">
         <div data-lightbox-stage class="absolute inset-0 flex touch-none select-none items-center justify-center overflow-hidden">
@@ -61,4 +50,4 @@
             </button>
         @endforeach
     </div>
-</x-layouts.app>
+@endsection

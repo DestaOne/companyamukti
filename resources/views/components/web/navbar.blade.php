@@ -13,7 +13,7 @@
         data-navbar data-state="{{ $transparent ? 'top' : 'scrolled' }}" @if ($transparent) data-navbar-transparent @endif>
     <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6" aria-label="Navigasi utama">
         <a href="{{ route('home') }}" aria-label="Amukti Bumi, ke beranda">
-            <x-logo class="h-11 transition duration-300 group-data-[state=top]:brightness-0 group-data-[state=top]:invert" />
+            <x-ui.logo class="h-11 transition duration-300 group-data-[state=top]:brightness-0 group-data-[state=top]:invert" />
         </a>
 
         <div class="hidden items-center gap-8 md:flex">

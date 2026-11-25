@@ -1,13 +1,8 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Masuk | Amukti Bumi</title>
-    <link rel="icon" type="image/jpeg" href="{{ asset('images/favicon.jpg') }}">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-<body class="relative isolate flex min-h-svh items-center justify-center bg-navy-900 p-3 font-sans text-stone-800 antialiased md:p-5">
+@extends('layouts.guest')
+
+@section('title', 'Masuk')
+
+@section('content')
     <img src="{{ asset('images/hero-layanan.jpg') }}" alt="" class="fixed inset-0 -z-20 size-full object-cover">
     <div class="fixed inset-0 -z-10 bg-navy-900/80"></div>
 
@@ -30,7 +25,7 @@
         {{-- Form --}}
         <div class="flex flex-col items-center px-4 py-8 md:px-10 md:py-10">
             <a href="{{ route('home') }}" aria-label="Amukti Bumi, ke beranda">
-                <x-logo class="h-12 w-auto" />
+                <x-ui.logo class="h-12 w-auto" />
             </a>
 
             <div class="flex w-full max-w-sm flex-1 flex-col justify-center py-10">
@@ -43,7 +38,7 @@
                     <div>
                         <label for="email" class="block text-sm font-medium text-navy-900">Email</label>
                         <input id="email" type="email" name="email" value="{{ old('email') }}" placeholder="Masukkan email Anda" required autofocus autocomplete="username"
-                               class="mt-2 block w-full rounded-xl border border-transparent bg-stone-100 px-4 py-3.5 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-brand-600 focus:bg-white @error('email') border-brand-600 @enderror">
+                               class="mt-2 block w-full rounded-md border {{ $errors->has('email') ? 'border-brand-600' : 'border-stone-400' }} bg-stone-50 px-4 py-3.5 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-brand-600 focus:bg-white">
                         @error('email')
                             <p class="mt-2 text-sm text-brand-700" role="alert">{{ $message }}</p>
                         @enderror
@@ -53,7 +48,7 @@
                         <label for="password" class="block text-sm font-medium text-navy-900">Kata Sandi</label>
                         <div class="relative mt-2">
                             <input id="password" type="password" name="password" placeholder="Masukkan kata sandi Anda" required autocomplete="current-password"
-                                   class="block w-full rounded-xl border border-transparent bg-stone-100 py-3.5 pl-4 pr-12 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-brand-600 focus:bg-white @error('password') border-brand-600 @enderror">
+                                   class="block w-full rounded-md border {{ $errors->has('password') ? 'border-brand-600' : 'border-stone-400' }} bg-stone-50 py-3.5 pl-4 pr-12 text-sm text-stone-900 outline-none transition placeholder:text-stone-400 focus:border-brand-600 focus:bg-white">
                             <button type="button" data-password-toggle aria-label="Tampilkan kata sandi" aria-pressed="false"
                                     class="absolute inset-y-0 right-0 flex w-12 items-center justify-center text-stone-500 transition hover:text-navy-900">
                                 <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" /><circle cx="12" cy="12" r="3" /><path data-eye-off class="hidden" d="M4 4l16 16" /></svg>
@@ -69,9 +64,7 @@
                         Ingat saya
                     </label>
 
-                    <button type="submit" class="w-full rounded-xl bg-brand-600 px-8 py-3.5 text-sm font-semibold text-white transition hover:bg-brand-700">
-                        Masuk
-                    </button>
+                    <x-ui.countdown-button :seconds="$lockoutSeconds">Masuk</x-ui.countdown-button>
                 </form>
             </div>
 
@@ -80,16 +73,4 @@
             </a>
         </div>
     </main>
-
-    <script>
-        document.querySelector('[data-password-toggle]')?.addEventListener('click', (e) => {
-            const input = document.getElementById('password');
-            const show = input.type === 'password';
-            input.type = show ? 'text' : 'password';
-            e.currentTarget.setAttribute('aria-pressed', show);
-            e.currentTarget.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
-            e.currentTarget.querySelector('[data-eye-off]').classList.toggle('hidden', !show);
-        });
-    </script>
-</body>
-</html>
+@endsection

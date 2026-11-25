@@ -1,3 +1,4 @@
+{{-- Props: services (daftar card: title, description, image, url, color; card 'more' => true untuk tautan lihat lainnya). Bawaan = placeholder --}}
 @props(['services' => [
     ['title' => 'Layanan 1', 'description' => 'Deskripsi singkat layanan pertama akan ditempatkan di sini.', 'color' => 'bg-brand-600'],
     ['title' => 'Layanan 2', 'description' => 'Deskripsi singkat layanan kedua akan ditempatkan di sini.', 'color' => 'bg-navy-900'],
@@ -24,13 +25,13 @@
                             <span class="flex size-9 items-center justify-center border border-white/30 bg-white/10 text-xs font-bold">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
                             <h3 class="text-lg font-bold">{{ $service['title'] }}</h3>
                         </div>
-                        <a href="#" aria-label="Lihat detail {{ $service['title'] }}"
+                        <a href="{{ $service['url'] ?? '#' }}" aria-label="Lihat detail {{ $service['title'] }}"
                            class="flex size-9 shrink-0 items-center justify-center border border-white/30 transition group-hover:border-white group-hover:bg-white group-hover:text-navy-900 after:absolute after:inset-0">
                             <svg class="size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
                         </a>
                     </div>
 
-                    <p class="mt-5 text-sm leading-relaxed text-white/90">{{ $service['description'] }}</p>
+                    <p class="mt-5 line-clamp-4 text-sm leading-relaxed text-white/90">{{ $service['description'] }}</p>
 
                     <div class="relative mt-5 flex-1 overflow-hidden border-t border-white/20 pt-5">
                         @isset($service['image'])

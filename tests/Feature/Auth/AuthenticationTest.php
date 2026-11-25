@@ -27,7 +27,7 @@ class AuthenticationTest extends TestCase
         ]);
 
         $this->assertAuthenticated();
-        $response->assertRedirect(route('dashboard', absolute: false));
+        $response->assertRedirect(route('admin.dashboard', absolute: false));
     }
 
     public function test_users_can_not_authenticate_with_invalid_password(): void
@@ -40,6 +40,22 @@ class AuthenticationTest extends TestCase
         ]);
 
         $this->assertGuest();
+    }
+
+    public function test_login_is_locked_after_max_failed_attempts(): void
+    {
+        $user = User::factory()->create();
+        $wrong = ['email' => $user->email, 'password' => 'salah'];
+
+        $this->post('/login', $wrong);
+        $this->post('/login', $wrong);
+        $this->post('/login', $wrong)->assertSessionHasErrors('email');
+
+        // Selama terkunci, password benar pun ditolak
+        $this->post('/login', ['email' => $user->email, 'password' => 'password']);
+        $this->assertGuest();
+
+        $this->get('/login')->assertSee('Coba lagi dalam');
     }
 
     public function test_users_can_logout(): void

@@ -1,3 +1,9 @@
+import Alpine from 'alpinejs';
+import './sortable-gallery';
+
+window.Alpine = Alpine;
+Alpine.start();
+
 const toggle = document.querySelector('[data-menu-toggle]');
 const menu = document.querySelector('[data-menu]');
 
@@ -370,3 +376,13 @@ if (serviceTabs.length) {
         });
     }
 }
+
+// Halaman login: tampilkan/sembunyikan kata sandi
+document.querySelector('[data-password-toggle]')?.addEventListener('click', (e) => {
+    const input = document.getElementById('password');
+    const show = input.type === 'password';
+    input.type = show ? 'text' : 'password';
+    e.currentTarget.setAttribute('aria-pressed', show);
+    e.currentTarget.setAttribute('aria-label', show ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+    e.currentTarget.querySelector('[data-eye-off]').classList.toggle('hidden', !show);
+});

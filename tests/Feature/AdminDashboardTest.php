@@ -12,20 +12,22 @@ class AdminDashboardTest extends TestCase
 
     public function test_guests_are_redirected_to_login(): void
     {
-        $this->get('/dashboard')->assertRedirect('/login');
-        $this->get('/dashboard/layanan')->assertRedirect('/login');
+        $this->get('/admin')->assertRedirect('/login');
+        $this->get('/admin/layanan')->assertRedirect('/login');
     }
 
     public function test_dashboard_and_menu_sections_render_for_admin(): void
     {
         $user = User::factory()->create();
 
-        $this->actingAs($user)->get('/dashboard')->assertOk()->assertSee('Overview');
+        $this->actingAs($user)->get('/admin')->assertOk()->assertSee('Overview');
 
-        foreach (['home', 'layanan', 'tentang', 'galeri'] as $section) {
-            $this->actingAs($user)->get("/dashboard/{$section}")->assertOk();
-        }
+        $this->actingAs($user)->get('/admin/home-sections')->assertOk();
+        $this->actingAs($user)->get('/admin/layanan')->assertOk();
 
-        $this->actingAs($user)->get('/dashboard/lain')->assertNotFound();
+        $this->actingAs($user)->get('/admin/tentang')->assertOk();
+        $this->actingAs($user)->get('/admin/galeri')->assertOk();
+
+        $this->actingAs($user)->get('/admin/lain')->assertNotFound();
     }
 }

@@ -3,11 +3,14 @@
 namespace Tests\Feature;
 
 use App\Mail\ContactMessage;
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class ContactFormTest extends TestCase
 {
+    use RefreshDatabase;
+
     public function test_message_is_sent_to_company_email(): void
     {
         Mail::fake();

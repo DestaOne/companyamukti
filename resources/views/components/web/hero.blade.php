@@ -11,7 +11,7 @@
         <img src="{{ $image }}" alt="" class="absolute inset-0 -z-20 size-full object-cover">
     @endif
     <div class="absolute inset-0 -z-10 bg-gradient-to-r from-navy-900/90 via-navy-900/60 to-navy-900/20"></div>
-    <x-wave class="absolute inset-x-0 bottom-0 h-12 text-white md:h-20" />
+    <x-web.wave class="absolute inset-x-0 bottom-0 h-12 text-white md:h-20" />
 
     <div class="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6">
         <div class="w-fit max-w-4xl">

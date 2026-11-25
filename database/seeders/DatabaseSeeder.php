@@ -12,6 +12,8 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call(LayananSeeder::class);
+
         $email = config('admin.email');
         $password = config('admin.password');
 
