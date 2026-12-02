@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\BrandSetting;
 use App\Models\CompanyProfile;
 use App\Models\GalleryPhoto;
 use App\Models\HomeSection;
@@ -23,6 +24,7 @@ return [
         HomeSection::class => ['label' => 'bagian halaman', 'location' => 'Home', 'name' => 'title'], // lokasi diatur HomeSection::activityLocation()
         HomeServiceCard::class => ['label' => 'card layanan di Home', 'location' => 'Home', 'name' => null],
         GalleryPhoto::class => ['label' => 'foto galeri', 'location' => 'Galeri', 'name' => 'title'],
+        BrandSetting::class => ['label' => 'logo website', 'location' => 'Logo', 'name' => null],
         CompanyProfile::class => ['label' => 'kontak perusahaan', 'location' => 'Tentang', 'name' => null],
     ],
 

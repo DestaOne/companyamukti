@@ -1,5 +1,6 @@
 import Alpine from 'alpinejs';
 import './sortable-gallery';
+import './mail-redirect';
 
 window.Alpine = Alpine;
 Alpine.start();
@@ -355,6 +356,10 @@ if (serviceTabs.length) {
     serviceTabs.forEach((tab) => tab.addEventListener('click', () => {
         const slug = tab.getAttribute('aria-selected') === 'true' ? null : tab.dataset.serviceTab;
         select(slug);
+        // Di mobile kotak kategori memenuhi layar, jadi arahkan ke daftar layanannya
+        if (slug && window.matchMedia('(max-width: 767px)').matches) {
+            document.getElementById(`panel-${slug}`).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
         history.replaceState(null, '', slug ? `#${slug}` : location.pathname);
     }));
 

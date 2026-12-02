@@ -38,8 +38,12 @@
             <div class="border border-stone-200 p-6 sm:p-8">
                 <h3 class="text-xl font-bold uppercase tracking-tight text-navy-900">Kirim Pesan</h3>
 
+                @if (session('error'))
+                    <p role="alert" class="mt-6 border-l-4 border-brand-600 bg-brand-50 p-4 text-sm font-semibold text-brand-700">{{ session('error') }}</p>
+                @endif
+
                 @if (session('contact_sent'))
-                    <p role="status" class="mt-6 border-l-4 border-brand-600 bg-brand-50 p-4 text-sm text-navy-900">{{ session('contact_sent') }}</p>
+                    <x-web.mail-redirect-notice class="mt-6" :message="session('contact_sent')" :gmail="session('mail_links.gmail')" :mailto="session('mail_links.mailto')" />
                 @endif
 
                 <form method="POST" action="{{ route('kontak.kirim') }}" class="mt-6 space-y-5" novalidate>

@@ -1,14 +1,14 @@
 // Perilaku drag untuk <x-admin.sortable-gallery>: pindah posisi tile, ukuran tile mengikuti slot barunya.
 // Urutan dikirim lewat <input name="order[]"> di tiap tile (urutan DOM = urutan simpan), tanpa fetch.
+// Form urutan dikirim otomatis saat tile dilepas di posisi baru.
 document.addEventListener('alpine:init', () => {
     window.Alpine.data('sortableGallery', (tiles) => ({
-        dirty: false,
         dragging: null,
-        initial: [],
+        saved: '',
         tokens: (value) => value.split(/\s+/).filter(Boolean),
 
         init() {
-            this.initial = this.ids();
+            this.saved = this.ids().join();
         },
 
         items() {
@@ -44,7 +44,9 @@ document.addEventListener('alpine:init', () => {
         end() {
             this.dragging?.classList.remove('opacity-40');
             this.dragging = null;
-            this.dirty = this.ids().join() !== this.initial.join();
+
+            // Kirim hanya bila urutan benar-benar berubah dari yang tersimpan di server
+            if (this.ids().join() !== this.saved) this.$refs.orderForm.requestSubmit();
         },
 
         // Ukuran tile mengikuti posisi (slot), bukan fotonya

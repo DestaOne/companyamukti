@@ -42,30 +42,22 @@ class ServiceItemTest extends TestCase
 
     public function test_category_can_be_created_and_updated(): void
     {
-        $icon = array_key_first(config('admin.category_icons'));
-
-        $this->admin()->post(route('admin.service-categories.store'), ['title' => 'Kategori Baru', 'tab' => 'Baru', 'icon' => $icon])
+        $this->admin()->post(route('admin.service-categories.store'), ['title' => 'Kategori Baru', 'tab' => 'Baru'])
             ->assertRedirect(route('admin.service-items.index'));
 
         $category = ServiceCategory::firstWhere('slug', 'kategori-baru');
         $this->assertNotNull($category);
 
-        $this->admin()->put(route('admin.service-categories.update', $category), ['title' => 'Kategori Baru', 'tab' => 'Diubah', 'icon' => $icon])
+        $this->admin()->put(route('admin.service-categories.update', $category), ['title' => 'Kategori Baru', 'tab' => 'Diubah'])
             ->assertRedirect(route('admin.service-items.index'));
 
         $this->assertSame('Diubah', $category->fresh()->tab);
     }
 
-    public function test_category_rejects_unknown_icon(): void
-    {
-        $this->admin()->post(route('admin.service-categories.store'), ['title' => 'x', 'tab' => 'x', 'icon' => 'bukan-ikon'])
-            ->assertSessionHasErrors('icon');
-    }
-
     public function test_service_can_be_created_updated_and_deleted(): void
     {
         Storage::fake('public');
-        $category = ServiceCategory::create(['slug' => 'k', 'title' => 'K', 'tab' => 'K', 'icon' => 'x']);
+        $category = ServiceCategory::create(['slug' => 'k', 'title' => 'K', 'tab' => 'K']);
 
         $this->admin()->post(route('admin.service-items.store'), [
             'service_category_id' => $category->id,
@@ -101,7 +93,7 @@ class ServiceItemTest extends TestCase
 
     public function test_service_requires_image_on_create(): void
     {
-        $category = ServiceCategory::create(['slug' => 'k', 'title' => 'K', 'tab' => 'K', 'icon' => 'x']);
+        $category = ServiceCategory::create(['slug' => 'k', 'title' => 'K', 'tab' => 'K']);
 
         $this->admin()->post(route('admin.service-items.store'), [
             'service_category_id' => $category->id,

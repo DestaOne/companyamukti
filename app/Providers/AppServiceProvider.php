@@ -3,11 +3,18 @@
 namespace App\Providers;
 
 use App\Services\ActivityLogService;
+use App\Services\BrandService;
 use App\Services\CompanyProfileService;
+use App\Services\LayananService;
+use App\Services\MessageService;
+use App\Services\NotificationService;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Event;
+use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
@@ -19,7 +26,8 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        // Satu instance per request agar logo hanya dibaca sekali dari database
+        $this->app->scoped(BrandService::class);
     }
 
     /**
@@ -32,24 +40,38 @@ class AppServiceProvider extends ServiceProvider
         Event::listen(Logout::class, fn (Logout $event) => app(ActivityLogService::class)->recordAuth('logout', $event->user?->getAuthIdentifier()));
         Event::listen(Failed::class, fn (Failed $event) => app(ActivityLogService::class)->recordAuth('failed', null, $event->credentials['email'] ?? null));
 
+        // Batas kirim pesan per IP (config/contact.php). Bila terlampaui, kembali ke form dengan pesan yang ramah
+        RateLimiter::for('contact', fn (Request $request) => Limit::perMinutes(config('contact.window_minutes'), config('contact.max_messages'))
+            ->by($request->ip())
+            ->response(fn () => redirect()->to(route('tentang').'#kontak')->withInput()
+                ->with('error', 'Anda sudah mencapai batas pengiriman pesan. Silakan coba lagi nanti.')));
+
+        // Logo dan favicon yang diatur di admin dipakai semua layout dan komponen logo
+        View::composer(['layouts.*', 'components.ui.logo'], fn ($view) => $view->with('brand', app(BrandService::class)->urls()));
+
         // Footer publik memakai kontak yang diedit di admin
-        View::composer('components.web.footer', fn ($view) => $view->with('company', app(CompanyProfileService::class)->get()));
+        View::composer('components.web.footer', fn ($view) => $view->with([
+            'company' => app(CompanyProfileService::class)->get(),
+            'services' => app(LayananService::class)->footerList()->chunk(5), // 5 layanan per kolom
+        ]));
 
         // Menu sidebar admin diambil dari config agar layout tidak berisi data
         View::composer('layouts.app', function ($view) {
-            $activityLogs = app(ActivityLogService::class);
-            $unread = $activityLogs->unreadCount(auth()->user());
+            $user = auth()->user();
+            $notifications = app(NotificationService::class);
+            $unreadActivities = app(ActivityLogService::class)->unreadCount($user);
+            $unreadMessages = app(MessageService::class)->unreadCount();
 
             $view->with([
-                'unreadActivities' => $unread,
-                'notifications' => $activityLogs->unread(auth()->user()),
+                'notificationCount' => $unreadActivities + $unreadMessages,
+                'notifications' => $notifications->latest($user),
                 'adminMenu' => collect(config('admin.sections'))->map(fn (array $item, string $key) => [
                     'group' => $item['group'],
                     'label' => $item['label'],
                     'icon' => $item['icon'],
                     'url' => route($item['route']),
                     'active' => Str::is($item['active'], $this->activeRouteName()),
-                    'dot' => $key === 'aktivitas' && $unread > 0, // penanda kegiatan baru
+                    'dot' => ($key === 'aktivitas' && $unreadActivities > 0) || ($key === 'pesan' && $unreadMessages > 0), // penanda yang baru
                 ])->groupBy('group')->map(fn ($items, string $group) => [
                     'label' => $group,
                     'items' => $items->values()->all(),

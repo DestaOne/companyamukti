@@ -10,7 +10,7 @@ class ServiceCategory extends Model
 {
     use LogsActivity;
 
-    protected $fillable = ['slug', 'title', 'tab', 'icon'];
+    protected $fillable = ['slug', 'title', 'tab'];
 
     public function items(): HasMany
     {

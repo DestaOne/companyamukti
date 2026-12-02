@@ -23,7 +23,6 @@
                         class="group relative flex min-h-32 flex-col justify-between border border-stone-200 bg-white p-4 text-left transition duration-300 hover:-translate-y-1 hover:border-navy-900 hover:bg-navy-900 hover:text-white aria-selected:border-brand-600 aria-selected:bg-brand-600 aria-selected:text-white md:min-h-40 md:p-6">
                     <div class="flex items-start justify-between gap-3">
                         <span class="text-xs font-bold tracking-widest text-brand-600 group-hover:text-brand-100 group-aria-selected:text-white/80">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
-                        <svg class="size-7 shrink-0 text-navy-900 group-hover:text-white group-aria-selected:text-white md:size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $category->icon }}" /></svg>
                     </div>
                     <h3 class="mt-4 text-sm font-bold uppercase leading-snug tracking-tight md:text-base">{{ $category->tab }}</h3>
                     <span class="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-brand-600 transition-transform duration-300 group-hover:scale-x-100 group-aria-selected:scale-x-0"></span>
@@ -34,7 +33,7 @@
         {{-- Layanan per klasifikasi --}}
         <div class="mt-12 flex flex-col gap-14 md:mt-16 md:gap-20">
             @foreach ($categories as $i => $category)
-                <div role="tabpanel" id="panel-{{ $category->slug }}" aria-labelledby="tab-{{ $category->slug }}" data-service-panel="{{ $category->slug }}">
+                <div role="tabpanel" id="panel-{{ $category->slug }}" aria-labelledby="tab-{{ $category->slug }}" data-service-panel="{{ $category->slug }}" class="scroll-mt-28">
                     <div class="flex gap-5">
                         <span class="w-1.5 shrink-0 bg-brand-600" aria-hidden="true"></span>
                         <h3 class="text-2xl font-extrabold uppercase leading-tight tracking-tight text-navy-900 md:text-3xl">{{ $category->title }}</h3>

@@ -1,11 +1,13 @@
 <?php
 
 use App\Http\Controllers\Admin\ActivityLogController;
+use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\CompanyProfileController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\GalleryPhotoController;
 use App\Http\Controllers\Admin\HomeSectionController;
 use App\Http\Controllers\Admin\HomeServiceCardController;
+use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\ServiceCategoryController;
 use App\Http\Controllers\Admin\ServiceItemController;
 use App\Http\Controllers\Admin\TentangController;
@@ -25,6 +27,18 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
 
     Route::get('tentang/kontak', [CompanyProfileController::class, 'edit'])->name('company-profile.edit');
     Route::put('tentang/kontak', [CompanyProfileController::class, 'update'])->name('company-profile.update');
+
+    Route::prefix('logo')->name('brand.')->controller(BrandController::class)
+        ->where(['slot' => implode('|', array_keys(config('brand.slots')))])->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::put('/{slot}', 'update')->name('update');
+            Route::delete('/{slot}', 'destroy')->name('destroy');
+        });
+
+    Route::resource('pesan', MessageController::class)
+        ->parameters(['pesan' => 'message'])
+        ->names('messages')
+        ->only(['index', 'show', 'destroy']);
 
     Route::get('aktivitas', [ActivityLogController::class, 'index'])->name('activities.index');
 

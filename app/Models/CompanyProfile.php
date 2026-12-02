@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Helpers\PhoneHelper;
 use App\Models\Concerns\LogsActivity;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Model;
@@ -17,10 +18,6 @@ class CompanyProfile extends Model
      */
     protected function phoneHref(): Attribute
     {
-        return Attribute::get(function () {
-            $digits = preg_replace('/\D/', '', (string) $this->phone);
-
-            return str_starts_with($digits, '0') ? '+62'.substr($digits, 1) : '+'.$digits;
-        });
+        return Attribute::get(fn () => PhoneHelper::international($this->phone));
     }
 }

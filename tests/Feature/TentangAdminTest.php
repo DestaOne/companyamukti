@@ -2,10 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Mail\ContactMessage;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Mail;
 use Tests\TestCase;
 
 class TentangAdminTest extends TestCase
@@ -43,9 +41,8 @@ class TentangAdminTest extends TestCase
             ->assertSee('Cerita Kami')->assertSee('Paragraf B');
     }
 
-    public function test_contact_is_editable_and_used_on_public_pages_and_mail(): void
+    public function test_contact_is_editable_and_used_on_public_pages_(): void
     {
-        Mail::fake();
         $user = User::factory()->create();
 
         $this->actingAs($user)->get(route('admin.company-profile.edit'))->assertOk()->assertSee('Alamat');
@@ -69,7 +66,7 @@ class TentangAdminTest extends TestCase
         $this->post(route('kontak.kirim'), [
             'name' => 'Budi', 'phone' => '0812-3456-7890', 'email' => 'budi@contoh.test', 'subject' => 'Halo', 'message' => 'Pesan uji coba.',
         ]);
-        Mail::assertSent(ContactMessage::class, fn ($mail) => $mail->hasTo('baru@contoh.test'));
+        $this->assertStringContainsString('to=baru@contoh.test', session('mail_links.gmail'));
     }
 
     public function test_contact_rejects_invalid_input(): void

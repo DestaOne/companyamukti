@@ -23,7 +23,7 @@
                     @foreach ($photos as $photo)
                         <div data-sort-item data-id="{{ $photo->id }}" draggable="true"
                              class="group relative cursor-grab overflow-hidden bg-stone-200 active:cursor-grabbing {{ $photo->tile_class }}">
-                            <img src="{{ $photo->image_url }}" alt="{{ $photo->title }}" draggable="false" class="pointer-events-none size-full object-cover">
+                            <img src="{{ $photo->image_url }}" alt="{{ $photo->title }}" draggable="false" loading="lazy" decoding="async" class="pointer-events-none size-full object-cover">
                             <input type="hidden" form="gallery-order" name="order[]" value="{{ $photo->id }}">
 
                             <span class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-900/90 to-transparent p-3 pt-10 text-xs font-semibold uppercase tracking-widest text-white">

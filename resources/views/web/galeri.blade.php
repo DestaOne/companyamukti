@@ -16,7 +16,7 @@
                 <button type="button" data-lightbox-trigger data-full="{{ $photo->full_url }}" data-title="{{ $photo->title }}"
                         aria-label="Perbesar foto {{ $photo->title }}"
                         class="group relative cursor-zoom-in overflow-hidden bg-stone-200 text-left {{ $photo->tile_class }}">
-                    <img src="{{ $photo->image_url }}" alt="{{ $photo->title }}" loading="lazy"
+                    <img src="{{ $photo->image_url }}" alt="{{ $photo->title }}" loading="lazy" decoding="async"
                          class="size-full object-cover transition-transform duration-700 group-hover:scale-105">
                     <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-900/85 to-transparent p-4 pt-12 text-sm font-semibold uppercase tracking-widest text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
                         {{ $photo->title }}

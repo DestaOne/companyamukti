@@ -3,7 +3,6 @@
 namespace App\Http\Requests\Admin;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class StoreServiceCategoryRequest extends FormRequest
 {
@@ -17,12 +16,11 @@ class StoreServiceCategoryRequest extends FormRequest
         return [
             'title' => ['required', 'string', 'max:255'],
             'tab' => ['required', 'string', 'max:255'],
-            'icon' => ['required', Rule::in(array_keys(config('admin.category_icons')))],
         ];
     }
 
     public function attributes(): array
     {
-        return ['title' => 'judul', 'tab' => 'nama singkat', 'icon' => 'ikon'];
+        return ['title' => 'judul', 'tab' => 'nama singkat'];
     }
 }

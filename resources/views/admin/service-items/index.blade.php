@@ -26,7 +26,6 @@
                     <x-admin.preview-block :href="route('admin.service-categories.edit', $category)" label="Kategori" class="flex min-h-32 flex-col justify-between border border-stone-200 bg-white p-4 md:min-h-40 md:p-6">
                         <div class="flex items-start justify-between gap-3">
                             <span class="text-xs font-bold tracking-widest text-brand-600">{{ str_pad($loop->iteration, 2, '0', STR_PAD_LEFT) }}</span>
-                            <svg class="size-7 shrink-0 text-navy-900 md:size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $category->icon }}" /></svg>
                         </div>
                         <h3 class="mt-4 break-words text-sm font-bold uppercase leading-snug tracking-tight text-navy-900 md:text-base">{{ $category->tab }}</h3>
                     </x-admin.preview-block>

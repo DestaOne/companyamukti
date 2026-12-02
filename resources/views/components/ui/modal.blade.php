@@ -7,7 +7,7 @@
      x-show="open" x-cloak
      class="fixed inset-0 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
     <div class="absolute inset-0 bg-navy-900/70" x-on:click="open = false"></div>
-    <div class="relative w-full max-w-md border border-admin-line bg-admin-card p-6">
+    <div class="relative max-h-[90svh] w-full max-w-md overflow-y-auto border border-admin-line bg-admin-card p-6">
         @if ($title)
             <h2 class="font-semibold text-navy-900">{{ $title }}</h2>
         @endif

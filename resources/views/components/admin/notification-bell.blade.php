@@ -1,5 +1,5 @@
-{{-- Props: count (jumlah notifikasi belum dibaca, 0 = tanpa penanda), notifications (daftar ActivityLog belum dibaca, terbaru dulu), href (halaman semua aktivitas). Klik lonceng membuka daftar; 5 item terlihat, sisanya di-scroll --}}
-@props(['count' => 0, 'notifications' => [], 'href' => '#'])
+{{-- Props: count (jumlah notifikasi belum dibaca, 0 = tanpa penanda), notifications (daftar item title/meta/url, terbaru dulu), href (halaman semua aktivitas), messagesHref (halaman semua pesan). Klik lonceng membuka daftar; 5 item terlihat, sisanya di-scroll --}}
+@props(['count' => 0, 'notifications' => [], 'href' => '#', 'messagesHref' => '#'])
 <div class="relative" x-data="{ open: false }" x-on:click.outside="open = false" x-on:keydown.escape.window="open = false">
     <button type="button" x-on:click="open = ! open" aria-haspopup="true" :aria-expanded="open"
             aria-label="Notifikasi{{ $count > 0 ? ', '.$count.' belum dibaca' : '' }}"
@@ -17,15 +17,20 @@
         {{-- Tinggi 5 item (h-16 x 5); item ke-6 dst. dilihat dengan scroll --}}
         <ul class="max-h-80 overflow-y-auto [scrollbar-color:var(--color-admin-line)_transparent] [scrollbar-width:thin]">
             @forelse ($notifications as $notification)
-                <li class="h-16 border-b border-admin-line px-4 py-2.5 last:border-b-0">
-                    <p class="truncate text-sm font-semibold text-black" title="{{ $notification->description }}">{{ $notification->description }}</p>
-                    <p class="mt-1 truncate text-xs text-admin-muted">{{ $notification->location ?? '-' }} &middot; {{ $notification->occurred_at }}</p>
+                <li class="border-b border-admin-line last:border-b-0">
+                    <a href="{{ $notification['url'] }}" class="block h-16 px-4 py-2.5 transition hover:bg-admin-page">
+                        <span class="block truncate text-sm font-semibold text-black" title="{{ $notification['title'] }}">{{ $notification['title'] }}</span>
+                        <span class="mt-1 block truncate text-xs text-admin-muted">{{ $notification['meta'] }}</span>
+                    </a>
                 </li>
             @empty
                 <li class="px-4 py-8 text-center text-sm text-admin-muted">Tidak ada notifikasi baru.</li>
             @endforelse
         </ul>
 
-        <a href="{{ $href }}" class="block border-t border-admin-line px-4 py-3 text-center text-xs font-semibold uppercase tracking-widest text-black transition hover:bg-admin-page">Lihat semua aktivitas</a>
+        <div class="grid grid-cols-2 divide-x divide-admin-line border-t border-admin-line text-center text-xs font-semibold uppercase tracking-widest text-black">
+            <a href="{{ $href }}" class="px-2 py-3 transition hover:bg-admin-page">Semua aktivitas</a>
+            <a href="{{ $messagesHref }}" class="px-2 py-3 transition hover:bg-admin-page">Semua pesan</a>
+        </div>
     </div>
 </div>

@@ -5,7 +5,7 @@
         <label for="{{ $id ?? $name }}" class="block text-sm font-medium text-admin-muted">{{ $label }}</label>
     @endif
     <input type="{{ $type }}" id="{{ $id ?? $name }}" name="{{ $name }}" value="{{ $value }}"
-           {{ $attributes->merge(['class' => 'block w-full border border-admin-line bg-white px-4 py-2.5 text-sm text-navy-900 focus:border-navy-900 focus:outline-none']) }}>
+           {{ $attributes->merge(['class' => 'block w-full border border-admin-line bg-white px-4 py-2.5 text-base text-navy-900 sm:text-sm focus:border-navy-900 focus:outline-none']) }}>
     @error($name)
         <p class="text-sm text-brand-700" role="alert">{{ $message }}</p>
     @enderror

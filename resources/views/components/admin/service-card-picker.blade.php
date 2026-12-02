@@ -1,4 +1,4 @@
-{{-- Props: position (nomor card), services (id => title, description, image), selected (id terpilih), color (kelas warna card). Pratinjau card berubah saat dropdown diganti; dikirim sebagai cards[nomor] --}}
+{{-- Props: position (nomor card), services (id => title, description, image), selected (id terpilih), color (kelas warna card). Pratinjau card berubah dan langsung tersimpan saat dropdown diganti; dikirim sebagai cards[nomor] --}}
 @props(['position', 'services', 'selected', 'color' => 'bg-navy-900'])
 <div x-data="{ id: '{{ $selected }}', services: @js($services) }" class="flex flex-col gap-3">
     <article class="relative isolate flex h-80 flex-col overflow-hidden p-4 text-white {{ $color }}">
@@ -13,5 +13,5 @@
         </div>
     </article>
 
-    <x-ui.select name="cards[{{ $position }}]" :options="collect($services)->map(fn ($service) => $service['title'])->all()" :selected="$selected" x-model="id" aria-label="Layanan untuk card {{ $position }}" />
+    <x-ui.select name="cards[{{ $position }}]" :options="collect($services)->map(fn ($service) => $service['title'])->all()" :selected="$selected" x-model="id" @change="$el.form.requestSubmit()" aria-label="Layanan untuk card {{ $position }}" />
 </div>

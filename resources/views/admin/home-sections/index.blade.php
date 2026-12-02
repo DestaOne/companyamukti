@@ -21,12 +21,12 @@
                 <x-web.section-heading :title="$sections['services']->title" :description="$sections['services']->description" />
             </x-admin.preview-block>
 
-            {{-- Card layanan: pilih layanan untuk tiap card, lalu simpan --}}
+            {{-- Card layanan: pilih layanan untuk tiap card, otomatis tersimpan --}}
             <form method="POST" action="{{ route('admin.home-service-cards.update') }}" class="mx-auto mt-6 max-w-6xl px-4 sm:px-6">
                 @csrf
                 @method('PUT')
 
-                <p class="mb-4 text-sm text-admin-muted">Pilih layanan yang tampil di tiap card, lalu klik Simpan. Layanan baru dikelola dari menu Layanan.</p>
+                <p class="mb-4 text-sm text-admin-muted">Pilih layanan yang tampil di tiap card, perubahan langsung tersimpan. Layanan baru dikelola dari menu Layanan.</p>
 
                 @if ($errors->any())
                     <p class="mb-4 text-sm text-brand-700" role="alert">{{ $errors->first() }}</p>
@@ -38,7 +38,6 @@
                     @endforeach
                 </div>
 
-                <x-ui.button class="mt-6" type="submit">Simpan Layanan Home</x-ui.button>
             </form>
         </section>
 

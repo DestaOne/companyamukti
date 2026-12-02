@@ -12,7 +12,7 @@ Route::get('/layanan', [LayananController::class, 'index'])->name('layanan');
 Route::get('/layanan/{slug}', [LayananController::class, 'show'])->name('layanan.detail');
 Route::get('/tentang', [TentangController::class, 'index'])->name('tentang');
 Route::get('/galeri', [GaleriController::class, 'index'])->name('galeri');
-Route::post('/kontak', [ContactController::class, 'store'])->middleware('throttle:5,1')->name('kontak.kirim');
+Route::post('/kontak', [ContactController::class, 'store'])->middleware('throttle:contact')->name('kontak.kirim');
 
 require __DIR__.'/auth.php';
 require __DIR__.'/admin.php';

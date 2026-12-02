@@ -15,7 +15,7 @@ class LayananSeeder extends Seeder
         foreach (config('layanan') as $data) {
             $category = ServiceCategory::updateOrCreate(
                 ['slug' => $data['slug']],
-                ['title' => $data['title'], 'tab' => $data['tab'], 'icon' => $data['icon']],
+                ['title' => $data['title'], 'tab' => $data['tab']],
             );
 
             foreach ($data['services'] as $service) {

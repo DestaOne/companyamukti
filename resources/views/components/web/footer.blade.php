@@ -1,16 +1,16 @@
-{{-- Props: company (CompanyProfile, diisi otomatis lewat view composer) --}}
+{{-- Props: company (CompanyProfile) dan services (daftar layanan per kolom, 5 per kolom), keduanya diisi otomatis lewat view composer --}}
 <footer class="relative bg-navy-900 text-stone-300">
     {{-- Ombak dua lapis di tepi atas footer agar transisi dari bagian di atasnya halus --}}
     <x-web.wave class="absolute inset-x-0 bottom-full h-16 -scale-x-100 text-navy-700/50 md:h-24" />
     <x-web.wave class="absolute inset-x-0 bottom-full h-12 text-navy-900 md:h-20" />
 
-    <div class="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
+    <div class="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 lg:grid-cols-[1fr_1fr_2.6fr] lg:gap-12">
         <div>
             <a href="{{ route('home') }}" aria-label="Amukti Bumi, ke beranda">
-                <x-ui.logo class="h-14 brightness-0 invert" />
+                <x-ui.logo type="footer_logo" class="h-14 brightness-0 invert" />
             </a>
             <p class="mt-4 max-w-xs text-sm leading-relaxed text-stone-400">
-                Deskripsi singkat perusahaan akan ditempatkan di sini.
+                {{ config('company.footer_description') }}
             </p>
         </div>
 
@@ -23,13 +23,17 @@
             </ul>
         </div>
 
-        <div>
+        <div class="md:col-span-2 lg:col-span-1">
             <h2 class="text-sm font-semibold uppercase tracking-wider text-white">Layanan</h2>
-            <ul class="mt-4 space-y-2 text-sm">
-                <li><a href="#" class="hover:text-white">Layanan 1</a></li>
-                <li><a href="#" class="hover:text-white">Layanan 2</a></li>
-                <li><a href="#" class="hover:text-white">Layanan 3</a></li>
-            </ul>
+            <div class="mt-4 flex flex-col gap-6 sm:flex-row sm:gap-8">
+                @foreach ($services as $column)
+                    <ul class="space-y-2 text-sm sm:flex-1">
+                        @foreach ($column as $service)
+                            <li><a href="{{ route('layanan.detail', $service->slug) }}" class="hover:text-white">{{ $service->short_title }}</a></li>
+                        @endforeach
+                    </ul>
+                @endforeach
+            </div>
         </div>
     </div>
 

@@ -23,6 +23,16 @@ class LayananService
     }
 
     /**
+     * Daftar layanan untuk footer, berurutan menurut kategori. Tanpa paginate karena hanya memuat slug dan judul.
+     *
+     * @return Collection<int, ServiceItem>
+     */
+    public function footerList(): Collection
+    {
+        return ServiceItem::orderBy('service_category_id')->orderBy('id')->get(['id', 'slug', 'title']);
+    }
+
+    /**
      * Layanan terbaru untuk ringkasan dashboard.
      *
      * @return Collection<int, ServiceItem>

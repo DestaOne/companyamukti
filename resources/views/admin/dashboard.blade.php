@@ -76,26 +76,28 @@
         {{-- Daftar pesan --}}
         <x-admin.card class="xl:col-span-2" title="Pesan Masuk" :subtitle="$unreadCount.' belum dibaca'">
             <x-slot:action>
-                <a href="#" class="text-xs text-navy-900 hover:text-brand-700">Lihat semua →</a>
+                <a href="{{ route('admin.messages.index') }}" class="text-xs text-navy-900 hover:text-brand-700">Lihat semua →</a>
             </x-slot:action>
             <ul class="mt-4 divide-y divide-admin-line/60">
-                @foreach ($messages as $message)
+                @forelse ($messages as $message)
                     <li>
-                        <a href="#" class="flex gap-3 py-3 transition hover:bg-white/60">
-                            <x-admin.avatar :initials="$message['initial']" />
+                        <a href="{{ route('admin.messages.show', $message) }}" class="flex gap-3 py-3 transition hover:bg-white/60">
+                            <x-admin.avatar :initials="mb_strtoupper(mb_substr($message->name, 0, 1))" />
                             <span class="min-w-0 flex-1">
                                 <span class="flex items-baseline justify-between gap-2">
-                                    <span class="truncate text-sm text-navy-900 {{ $message['unread'] ? 'font-semibold' : '' }}">{{ $message['name'] }}</span>
-                                    <span class="shrink-0 text-xs text-admin-muted">{{ $message['time'] }}</span>
+                                    <span class="truncate text-sm text-navy-900 {{ $message->read_at ? '' : 'font-semibold' }}">{{ $message->name }}</span>
+                                    <span class="shrink-0 text-xs text-admin-muted">{{ $message->received_at }}</span>
                                 </span>
-                                <span class="block truncate text-xs text-admin-muted">{{ $message['text'] }}</span>
+                                <span class="block truncate text-xs text-admin-muted">{{ $message->subject }}: {{ $message->body }}</span>
                             </span>
-                            @if ($message['unread'])
+                            @unless ($message->read_at)
                                 <span class="mt-1.5 size-2 shrink-0 rounded-full bg-brand-600" aria-label="Belum dibaca"></span>
-                            @endif
+                            @endunless
                         </a>
                     </li>
-                @endforeach
+                @empty
+                    <li class="py-6 text-center text-sm text-admin-muted">Belum ada pesan masuk.</li>
+                @endforelse
             </ul>
         </x-admin.card>
     </div>

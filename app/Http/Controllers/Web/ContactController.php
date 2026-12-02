@@ -15,7 +15,7 @@ class ContactController extends Controller
     public function store(StoreContactRequest $request): RedirectResponse
     {
         try {
-            $this->contactService->send($request->validated());
+            $mailLinks = $this->contactService->send($request->validated());
         } catch (Throwable $e) {
             report($e);
 
@@ -23,6 +23,7 @@ class ContactController extends Controller
         }
 
         return redirect()->to(route('tentang').'#kontak')
-            ->with('contact_sent', 'Terima kasih, pesan Anda sudah terkirim. Kami akan segera menghubungi Anda.');
+            ->with('contact_sent', 'Terima kasih, pesan Anda sudah kami terima. Kami akan segera menghubungi Anda.')
+            ->with('mail_links', $mailLinks);
     }
 }
