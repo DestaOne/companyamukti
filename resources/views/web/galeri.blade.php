@@ -1,6 +1,8 @@
 @extends('layouts.public', ['transparentNav' => true])
 
 @section('title', 'Galeri')
+@section('description', 'Sekilas produk dan suasana yang kami hadirkan, dari kebutuhan sehari-hari hingga peralatan khusus.')
+@section('og_image', asset('images/hero-galeri.jpg'))
 
 @section('content')
     <x-web.hero

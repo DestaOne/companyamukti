@@ -8,6 +8,7 @@ use App\Services\CompanyProfileService;
 use App\Services\LayananService;
 use App\Services\MessageService;
 use App\Services\NotificationService;
+use App\Services\SeoService;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
@@ -48,6 +49,9 @@ class AppServiceProvider extends ServiceProvider
 
         // Logo dan favicon yang diatur di admin dipakai semua layout dan komponen logo
         View::composer(['layouts.*', 'components.ui.logo'], fn ($view) => $view->with('brand', app(BrandService::class)->urls()));
+
+        // Data terstruktur (JSON-LD) untuk mesin pencari, dibangun dari profil perusahaan
+        View::composer('components.web.json-ld', fn ($view) => $view->with('schema', app(SeoService::class)->organizationSchema()));
 
         // Footer publik memakai kontak yang diedit di admin
         View::composer('components.web.footer', fn ($view) => $view->with([

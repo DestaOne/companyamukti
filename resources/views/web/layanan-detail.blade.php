@@ -1,6 +1,8 @@
 @extends('layouts.public', ['transparentNav' => true])
 
 @section('title', $service->title)
+@section('description', \Illuminate\Support\Str::limit($service->description, 155))
+@section('og_image', $service->image_url)
 
 @section('content')
     <x-web.hero

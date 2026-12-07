@@ -33,6 +33,16 @@ class LayananService
     }
 
     /**
+     * Slug dan tanggal ubah semua layanan untuk sitemap. Tanpa paginate karena hanya dua kolom.
+     *
+     * @return Collection<int, ServiceItem>
+     */
+    public function sitemapList(): Collection
+    {
+        return ServiceItem::orderBy('id')->get(['slug', 'updated_at']);
+    }
+
+    /**
      * Layanan terbaru untuk ringkasan dashboard.
      *
      * @return Collection<int, ServiceItem>

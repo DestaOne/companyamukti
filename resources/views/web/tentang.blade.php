@@ -1,6 +1,8 @@
 @extends('layouts.public', ['transparentNav' => true])
 
 @section('title', 'Tentang')
+@section('description', $hero->description)
+@section('og_image', $hero->image_url)
 
 @section('content')
     <x-web.hero
