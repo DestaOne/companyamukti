@@ -5,8 +5,8 @@ namespace App\Services;
 class DashboardService
 {
     public function __construct(
-        private LayananService $layananService,
-        private GaleriService $galeriService,
+        private ServiceItemService $serviceItemService,
+        private GalleryPhotoService $galleryPhotoService,
         private MessageService $messageService,
     ) {}
 
@@ -18,9 +18,9 @@ class DashboardService
     public function overview(): array
     {
         return [
-            'services' => $this->layananService->recent(10),
-            'serviceCount' => $this->layananService->count(),
-            'galleryCount' => $this->galeriService->count(),
+            'services' => $this->serviceItemService->recent(10),
+            'serviceCount' => $this->serviceItemService->count(),
+            'galleryCount' => $this->galleryPhotoService->count(),
             'messages' => $this->messageService->recent(4),
             'unreadCount' => $this->messageService->unreadCount(),
         ];

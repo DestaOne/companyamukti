@@ -1,3 +1,4 @@
+{{-- Props: title (wajib), description --}}
 @props(['title', 'description' => null])
 
 <div {{ $attributes->class(['px-4 text-center']) }}>

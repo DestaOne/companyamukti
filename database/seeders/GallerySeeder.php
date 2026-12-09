@@ -5,7 +5,7 @@ namespace Database\Seeders;
 use App\Models\GalleryPhoto;
 use Illuminate\Database\Seeder;
 
-class GaleriSeeder extends Seeder
+class GallerySeeder extends Seeder
 {
     /**
      * Mengisi foto galeri awal dari config/galeri.php. Foto yang sudah ada (berdasarkan file) dilewati,

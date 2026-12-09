@@ -1,13 +1,7 @@
-{{-- Props: name (wajib), label, current (URL gambar saat ini, untuk halaman edit). Gambar/area pratinjau bisa diklik untuk memilih file. fit: cover (bawaan, dipotong) atau contain (utuh, untuk logo) --}}
-@props(['name', 'label' => null, 'current' => null, 'fit' => 'cover'])
+{{-- Props: name (wajib), label, current (URL gambar saat ini, untuk halaman edit). Gambar/area pratinjau bisa diklik untuk memilih file. fit: cover (bawaan, dipotong) atau contain (utuh, untuk logo). max: batas ukuran file dalam KB (bawaan 2048, sama dengan batas upload server); file lebih besar ditolak di browser dengan popup --}}
+@props(['name', 'label' => null, 'current' => null, 'fit' => 'cover', 'max' => 2048])
 <div class="space-y-2"
-     x-data="{
-         preview: @js($current),
-         pick(e) {
-             const file = e.target.files[0];
-             if (file) this.preview = URL.createObjectURL(file);
-         },
-     }">
+     x-data="fileUpload(@js($current), @js($max))">
     @if ($label)
         <label for="{{ $name }}" class="block text-sm font-medium text-admin-muted">{{ $label }}</label>
     @endif

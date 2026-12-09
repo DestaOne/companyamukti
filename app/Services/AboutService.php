@@ -2,7 +2,7 @@
 
 namespace App\Services;
 
-class TentangService
+class AboutService
 {
     public function __construct(private HomeSectionService $homeSectionService, private CompanyProfileService $companyProfileService) {}
 

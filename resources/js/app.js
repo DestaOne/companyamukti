@@ -1,6 +1,8 @@
 import Alpine from 'alpinejs';
 import './sortable-gallery';
 import './mail-redirect';
+import './file-upload';
+import './flash-message';
 
 window.Alpine = Alpine;
 Alpine.start();

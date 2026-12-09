@@ -70,4 +70,14 @@ class BrandLogoTest extends TestCase
         auth()->logout();
         $this->get(route('admin.brand.index'))->assertRedirect(route('login'));
     }
+
+    public function test_oversized_logo_shows_too_large_popup(): void
+    {
+        $this->actingAs(User::factory()->create())
+            ->put(route('admin.brand.update', 'navbar_logo'), [
+                'navbar_logo' => UploadedFile::fake()->create('besar.png', 3000, 'image/png'),
+            ])
+            ->assertSessionHasErrors('navbar_logo')
+            ->assertSessionHas('flash.title', 'Gambar Terlalu Besar');
+    }
 }

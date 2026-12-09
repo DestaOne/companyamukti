@@ -1,3 +1,4 @@
+{{-- Props: title (wajib), description, image (URL latar), height (kelas tinggi), underNav (beri jarak bila navbar menimpa). Slot: tombol aksi --}}
 @props([
     'title',
     'description' => null,

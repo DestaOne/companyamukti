@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 
 class HomeServiceCardService
 {
-    public function __construct(private LayananService $layananService) {}
+    public function __construct(private ServiceItemService $serviceItemService) {}
 
     /**
      * Layanan untuk tiap card Home, diindeks nomor card (1..jumlah card).
@@ -20,7 +20,7 @@ class HomeServiceCardService
     public function slots(): Collection
     {
         $chosen = HomeServiceCard::with('service.category')->get()->keyBy('position')->map->service;
-        $fill = $this->layananService->all()->sortBy('id')
+        $fill = $this->serviceItemService->all()->sortBy('id')
             ->reject(fn (ServiceItem $service) => $chosen->contains('id', $service->id))
             ->values();
 
@@ -36,7 +36,7 @@ class HomeServiceCardService
      */
     public function choices(): array
     {
-        return $this->layananService->all()->sortBy('id')->mapWithKeys(fn (ServiceItem $service) => [
+        return $this->serviceItemService->all()->sortBy('id')->mapWithKeys(fn (ServiceItem $service) => [
             $service->id => [
                 'title' => $service->title,
                 'description' => $service->description,

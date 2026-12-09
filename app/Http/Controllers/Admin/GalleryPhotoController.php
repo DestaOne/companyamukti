@@ -8,18 +8,18 @@ use App\Http\Requests\Admin\ReorderGalleryPhotosRequest;
 use App\Http\Requests\Admin\StoreGalleryPhotoRequest;
 use App\Http\Requests\Admin\UpdateGalleryPhotoRequest;
 use App\Models\GalleryPhoto;
-use App\Services\GaleriService;
+use App\Services\GalleryPhotoService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Throwable;
 
 class GalleryPhotoController extends Controller
 {
-    public function __construct(private GaleriService $galeriService) {}
+    public function __construct(private GalleryPhotoService $galleryPhotoService) {}
 
     public function index(): View
     {
-        return view('admin.gallery-photos.index', ['photos' => $this->galeriService->photos()]);
+        return view('admin.gallery-photos.index', ['photos' => $this->galleryPhotoService->photos()]);
     }
 
     public function create(): View
@@ -30,7 +30,7 @@ class GalleryPhotoController extends Controller
     public function store(StoreGalleryPhotoRequest $request): RedirectResponse
     {
         try {
-            $this->galeriService->store($request->safe()->except('image'), $request->file('image'));
+            $this->galleryPhotoService->store($request->safe()->except('image'), $request->file('image'));
         } catch (Throwable $e) {
             report($e);
 
@@ -44,7 +44,7 @@ class GalleryPhotoController extends Controller
     public function update(UpdateGalleryPhotoRequest $request, GalleryPhoto $galleryPhoto): RedirectResponse
     {
         try {
-            $this->galeriService->update($galleryPhoto, $request->validated());
+            $this->galleryPhotoService->update($galleryPhoto, $request->validated());
         } catch (Throwable $e) {
             report($e);
 
@@ -58,7 +58,7 @@ class GalleryPhotoController extends Controller
     public function reorder(ReorderGalleryPhotosRequest $request): RedirectResponse
     {
         try {
-            $this->galeriService->reorder($request->validated('order'));
+            $this->galleryPhotoService->reorder($request->validated('order'));
         } catch (Throwable $e) {
             report($e);
 
@@ -72,7 +72,7 @@ class GalleryPhotoController extends Controller
     public function destroy(GalleryPhoto $galleryPhoto): RedirectResponse
     {
         try {
-            $this->galeriService->delete($galleryPhoto);
+            $this->galleryPhotoService->delete($galleryPhoto);
         } catch (Throwable $e) {
             report($e);
 

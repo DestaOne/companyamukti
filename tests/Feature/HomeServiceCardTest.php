@@ -4,7 +4,7 @@ namespace Tests\Feature;
 
 use App\Models\ServiceItem;
 use App\Models\User;
-use Database\Seeders\LayananSeeder;
+use Database\Seeders\ServiceSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -19,7 +19,7 @@ class HomeServiceCardTest extends TestCase
 
     public function test_home_shows_existing_services_by_default(): void
     {
-        $this->seed(LayananSeeder::class);
+        $this->seed(ServiceSeeder::class);
         $first = ServiceItem::orderBy('id')->first();
 
         $this->get('/')->assertOk()
@@ -29,7 +29,7 @@ class HomeServiceCardTest extends TestCase
 
     public function test_admin_can_choose_services_for_cards(): void
     {
-        $this->seed(LayananSeeder::class);
+        $this->seed(ServiceSeeder::class);
         $ids = ServiceItem::orderByDesc('id')->limit(5)->pluck('id')->all();
 
         $this->actingAs(User::factory()->create())
@@ -42,7 +42,7 @@ class HomeServiceCardTest extends TestCase
 
     public function test_same_service_cannot_be_chosen_twice(): void
     {
-        $this->seed(LayananSeeder::class);
+        $this->seed(ServiceSeeder::class);
         $id = ServiceItem::first()->id;
 
         $this->actingAs(User::factory()->create())
@@ -52,7 +52,7 @@ class HomeServiceCardTest extends TestCase
 
     public function test_admin_preview_shows_dropdowns(): void
     {
-        $this->seed(LayananSeeder::class);
+        $this->seed(ServiceSeeder::class);
 
         $this->actingAs(User::factory()->create())
             ->get(route('admin.home-sections.index'))

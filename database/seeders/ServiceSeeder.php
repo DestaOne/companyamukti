@@ -5,7 +5,7 @@ namespace Database\Seeders;
 use App\Models\ServiceCategory;
 use Illuminate\Database\Seeder;
 
-class LayananSeeder extends Seeder
+class ServiceSeeder extends Seeder
 {
     /**
      * Mengisi kategori dan layanan awal dari config/layanan.php (aman dijalankan ulang).

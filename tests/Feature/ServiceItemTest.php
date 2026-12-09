@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use App\Models\ServiceCategory;
 use App\Models\ServiceItem;
 use App\Models\User;
-use Database\Seeders\LayananSeeder;
+use Database\Seeders\ServiceSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -28,7 +28,7 @@ class ServiceItemTest extends TestCase
 
     public function test_index_shows_categories_and_services(): void
     {
-        $this->seed(LayananSeeder::class);
+        $this->seed(ServiceSeeder::class);
         $category = ServiceCategory::first();
 
         $this->admin()->get(route('admin.service-items.index'))
@@ -104,7 +104,7 @@ class ServiceItemTest extends TestCase
 
     public function test_cta_can_be_edited_and_shows_on_public_page(): void
     {
-        $this->seed(LayananSeeder::class);
+        $this->seed(ServiceSeeder::class);
 
         $this->admin()->get(route('admin.service-items.index'))
             ->assertSee(route('admin.home-sections.edit', 'layanan-cta'), false);
@@ -118,7 +118,7 @@ class ServiceItemTest extends TestCase
 
     public function test_hero_can_be_edited_and_shows_on_public_page(): void
     {
-        $this->seed(LayananSeeder::class);
+        $this->seed(ServiceSeeder::class);
 
         $this->admin()->get(route('admin.service-items.index'))
             ->assertSee(route('admin.home-sections.edit', 'layanan-hero'), false);

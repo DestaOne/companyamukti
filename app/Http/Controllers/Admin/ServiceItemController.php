@@ -8,8 +8,8 @@ use App\Http\Requests\Admin\StoreServiceItemRequest;
 use App\Http\Requests\Admin\UpdateServiceItemRequest;
 use App\Models\ServiceItem;
 use App\Services\HomeSectionService;
-use App\Services\LayananService;
 use App\Services\ServiceCategoryService;
+use App\Services\ServiceItemService;
 use Illuminate\Contracts\View\View;
 use Illuminate\Http\RedirectResponse;
 use Throwable;
@@ -17,7 +17,7 @@ use Throwable;
 class ServiceItemController extends Controller
 {
     public function __construct(
-        private LayananService $layananService,
+        private ServiceItemService $serviceItemService,
         private ServiceCategoryService $categoryService,
         private HomeSectionService $homeSectionService,
     ) {}
@@ -26,7 +26,7 @@ class ServiceItemController extends Controller
     {
         return view('admin.service-items.index', [
             'categories' => $this->categoryService->allWithItems(),
-            'services' => $this->layananService->all(),
+            'services' => $this->serviceItemService->all(),
             'hero' => $this->homeSectionService->find('layanan-hero'),
             'cta' => $this->homeSectionService->find('layanan-cta'),
         ]);
@@ -40,7 +40,7 @@ class ServiceItemController extends Controller
     public function store(StoreServiceItemRequest $request): RedirectResponse
     {
         try {
-            $this->layananService->store($request->safe()->except('image'), $request->file('image'));
+            $this->serviceItemService->store($request->safe()->except('image'), $request->file('image'));
         } catch (Throwable $e) {
             report($e);
 
@@ -61,7 +61,7 @@ class ServiceItemController extends Controller
     public function update(UpdateServiceItemRequest $request, ServiceItem $serviceItem): RedirectResponse
     {
         try {
-            $this->layananService->update($serviceItem, $request->safe()->except('image'), $request->file('image'));
+            $this->serviceItemService->update($serviceItem, $request->safe()->except('image'), $request->file('image'));
         } catch (Throwable $e) {
             report($e);
 
@@ -74,7 +74,7 @@ class ServiceItemController extends Controller
     public function destroy(ServiceItem $serviceItem): RedirectResponse
     {
         try {
-            $this->layananService->delete($serviceItem);
+            $this->serviceItemService->delete($serviceItem);
         } catch (Throwable $e) {
             report($e);
 

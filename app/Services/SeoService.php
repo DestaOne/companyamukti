@@ -7,7 +7,7 @@ class SeoService
     public function __construct(
         private CompanyProfileService $companyProfileService,
         private BrandService $brandService,
-        private LayananService $layananService,
+        private ServiceItemService $serviceItemService,
     ) {}
 
     /**
@@ -45,7 +45,7 @@ class SeoService
         $pages = collect(['home', 'layanan', 'tentang', 'galeri'])
             ->map(fn (string $route) => ['loc' => route($route), 'lastmod' => null]);
 
-        $services = $this->layananService->sitemapList()
+        $services = $this->serviceItemService->sitemapList()
             ->map(fn ($service) => [
                 'loc' => route('layanan.detail', $service->slug),
                 'lastmod' => $service->updated_at?->toDateString(),

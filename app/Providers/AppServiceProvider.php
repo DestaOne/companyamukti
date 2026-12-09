@@ -5,10 +5,10 @@ namespace App\Providers;
 use App\Services\ActivityLogService;
 use App\Services\BrandService;
 use App\Services\CompanyProfileService;
-use App\Services\LayananService;
 use App\Services\MessageService;
 use App\Services\NotificationService;
 use App\Services\SeoService;
+use App\Services\ServiceItemService;
 use Illuminate\Auth\Events\Failed;
 use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Logout;
@@ -37,9 +37,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Catat login, logout, dan gagal login ke log aktivitas
-        Event::listen(Login::class, fn (Login $event) => app(ActivityLogService::class)->recordAuth('login', $event->user->getAuthIdentifier()));
-        Event::listen(Logout::class, fn (Logout $event) => app(ActivityLogService::class)->recordAuth('logout', $event->user?->getAuthIdentifier()));
-        Event::listen(Failed::class, fn (Failed $event) => app(ActivityLogService::class)->recordAuth('failed', null, $event->credentials['email'] ?? null));
+        Event::listen(Login::class, fn (Login $event) => app(ActivityLogService::class)->recordAuth('login', $event->user->getAuthIdentifier(), ipAddress: request()->ip()));
+        Event::listen(Logout::class, fn (Logout $event) => app(ActivityLogService::class)->recordAuth('logout', $event->user?->getAuthIdentifier(), ipAddress: request()->ip()));
+        Event::listen(Failed::class, fn (Failed $event) => app(ActivityLogService::class)->recordAuth('failed', null, $event->credentials['email'] ?? null, request()->ip()));
 
         // Batas kirim pesan per IP (config/contact.php). Bila terlampaui, kembali ke form dengan pesan yang ramah
         RateLimiter::for('contact', fn (Request $request) => Limit::perMinutes(config('contact.window_minutes'), config('contact.max_messages'))
@@ -56,7 +56,7 @@ class AppServiceProvider extends ServiceProvider
         // Footer publik memakai kontak yang diedit di admin
         View::composer('components.web.footer', fn ($view) => $view->with([
             'company' => app(CompanyProfileService::class)->get(),
-            'services' => app(LayananService::class)->footerList()->chunk(5), // 5 layanan per kolom
+            'services' => app(ServiceItemService::class)->footerList()->chunk(5), // 5 layanan per kolom
         ]));
 
         // Menu sidebar admin diambil dari config agar layout tidak berisi data

@@ -1,7 +1,7 @@
 <?php
 
 // 'tiles': ukuran tile bento grid (4 kolom di desktop) menurut urutan posisi, berulang bila foto lebih banyak.
-// 'photos': foto awal untuk GaleriSeeder (semua berasal dari Unsplash, lihat config/image_credits.php);
+// 'photos': foto awal untuk GallerySeeder (semua berasal dari Unsplash, lihat config/image_credits.php);
 // setelah itu foto dikelola dari admin (tabel gallery_photos). 'full' opsional: versi besar untuk pratinjau.
 return [
     'tiles' => [

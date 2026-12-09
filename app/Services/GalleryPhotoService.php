@@ -9,7 +9,7 @@ use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 
-class GaleriService
+class GalleryPhotoService
 {
     /**
      * Semua foto berurutan, lengkap dengan ukuran tile bento (tile_class) sesuai posisinya.

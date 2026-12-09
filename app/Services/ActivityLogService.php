@@ -46,14 +46,14 @@ class ActivityLogService
     /**
      * Catat kegiatan autentikasi (login, logout, gagal login). Kegiatan data dicatat trait LogsActivity.
      */
-    public function recordAuth(string $action, ?int $userId, ?string $email = null): void
+    public function recordAuth(string $action, ?int $userId, ?string $email = null, ?string $ipAddress = null): void
     {
         ActivityLog::create([
             'user_id' => $userId,
             'action' => $action,
             'description' => config("activity.auth.{$action}").($action === 'failed' && $email ? " ({$email})" : ''),
             'location' => config('activity.auth_location'),
-            'ip_address' => request()->ip(),
+            'ip_address' => $ipAddress,
         ]);
     }
 }

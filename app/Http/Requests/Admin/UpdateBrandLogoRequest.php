@@ -2,6 +2,8 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Helpers\FlashHelper;
+use Illuminate\Contracts\Validation\Validator;
 use Illuminate\Foundation\Http\FormRequest;
 
 class UpdateBrandLogoRequest extends FormRequest
@@ -25,5 +27,18 @@ class UpdateBrandLogoRequest extends FormRequest
     public function attributes(): array
     {
         return [$this->route('slot') => 'gambar'];
+    }
+
+    // File di atas batas ukuran ditolak PHP sebelum divalidasi, jadi kenali dari kode error upload atau aturan max
+    protected function failedValidation(Validator $validator): void
+    {
+        $slot = $this->route('slot');
+        $phpLimit = in_array($this->file($slot)?->getError(), [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true);
+
+        if ($phpLimit || isset($validator->failed()[$slot]['Max'])) {
+            session()->flash('flash', FlashHelper::error('Gambar terlalu besar. Ukuran maksimal 2 MB.', 'Gambar Terlalu Besar')['flash']);
+        }
+
+        parent::failedValidation($validator);
     }
 }

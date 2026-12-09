@@ -1,3 +1,4 @@
+{{-- Props: title (wajib), image (URL latar), label (teks tombol), href (tujuan tombol) --}}
 @props([
     'title',
     'image' => null,

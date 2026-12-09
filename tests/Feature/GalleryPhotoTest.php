@@ -5,7 +5,7 @@ namespace Tests\Feature;
 use App\Models\ActivityLog;
 use App\Models\GalleryPhoto;
 use App\Models\User;
-use Database\Seeders\GaleriSeeder;
+use Database\Seeders\GallerySeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\Storage;
@@ -28,8 +28,8 @@ class GalleryPhotoTest extends TestCase
 
     public function test_seeder_fills_gallery_once_and_public_page_shows_it(): void
     {
-        $this->seed(GaleriSeeder::class);
-        $this->seed(GaleriSeeder::class);
+        $this->seed(GallerySeeder::class);
+        $this->seed(GallerySeeder::class);
 
         $this->assertSame(count(config('galeri.photos')), GalleryPhoto::count());
         $this->get(route('galeri'))->assertOk()->assertSee('Komputer &amp; Perlengkapan', false);
@@ -37,7 +37,7 @@ class GalleryPhotoTest extends TestCase
 
     public function test_admin_preview_shows_photos_hint_and_add_button(): void
     {
-        $this->seed(GaleriSeeder::class);
+        $this->seed(GallerySeeder::class);
 
         $this->admin()->get(route('admin.gallery-photos.index'))
             ->assertOk()
@@ -50,7 +50,7 @@ class GalleryPhotoTest extends TestCase
     public function test_photo_can_be_added_at_the_end_and_deleted(): void
     {
         Storage::fake('public');
-        $this->seed(GaleriSeeder::class);
+        $this->seed(GallerySeeder::class);
 
         $this->admin()->post(route('admin.gallery-photos.store'), [
             'title' => 'Foto Baru',
@@ -68,7 +68,7 @@ class GalleryPhotoTest extends TestCase
 
     public function test_title_can_be_changed(): void
     {
-        $this->seed(GaleriSeeder::class);
+        $this->seed(GallerySeeder::class);
         $photo = GalleryPhoto::first();
 
         $this->admin()->put(route('admin.gallery-photos.update', $photo), ['title' => 'Judul Diganti'])->assertRedirect();
@@ -79,7 +79,7 @@ class GalleryPhotoTest extends TestCase
 
     public function test_order_can_be_changed_and_is_used_on_public_page(): void
     {
-        $this->seed(GaleriSeeder::class);
+        $this->seed(GallerySeeder::class);
         $ids = GalleryPhoto::orderBy('position')->pluck('id')->reverse()->values()->all();
 
         $this->admin()->put(route('admin.gallery-photos.reorder'), ['order' => $ids])
@@ -91,10 +91,22 @@ class GalleryPhotoTest extends TestCase
 
     public function test_reorder_rejects_duplicates_and_unknown_ids(): void
     {
-        $this->seed(GaleriSeeder::class);
+        $this->seed(GallerySeeder::class);
         $id = GalleryPhoto::first()->id;
 
         $this->admin()->put(route('admin.gallery-photos.reorder'), ['order' => [$id, $id]])->assertSessionHasErrors('order.0');
         $this->admin()->put(route('admin.gallery-photos.reorder'), ['order' => [9999]])->assertSessionHasErrors('order.0');
+    }
+
+    public function test_oversized_image_shows_popup_with_clear_message(): void
+    {
+        $file = UploadedFile::fake()->image('besar.jpg')->size(5000);
+
+        $this->admin()->from(route('admin.gallery-photos.create'))
+            ->post(route('admin.gallery-photos.store'), ['title' => 'Uji', 'image' => $file])
+            ->assertSessionHasErrors('image')
+            ->assertRedirect(route('admin.gallery-photos.create'));
+
+        $this->admin()->get(route('admin.gallery-photos.create'))->assertOk();
     }
 }

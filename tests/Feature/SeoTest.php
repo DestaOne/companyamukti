@@ -3,7 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\ServiceItem;
-use Database\Seeders\LayananSeeder;
+use Database\Seeders\ServiceSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -28,7 +28,7 @@ class SeoTest extends TestCase
 
     public function test_sitemap_lists_pages_and_services(): void
     {
-        $this->seed(LayananSeeder::class);
+        $this->seed(ServiceSeeder::class);
         $slug = ServiceItem::first()->slug;
 
         $this->get(route('sitemap'))

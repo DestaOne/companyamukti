@@ -4,14 +4,14 @@ namespace App\Http\Controllers\Web;
 
 use App\Http\Controllers\Controller;
 use App\Services\HomeSectionService;
-use App\Services\LayananService;
 use App\Services\ServiceCategoryService;
+use App\Services\ServiceItemService;
 use Illuminate\Contracts\View\View;
 
-class LayananController extends Controller
+class ServiceController extends Controller
 {
     public function __construct(
-        private LayananService $layananService,
+        private ServiceItemService $serviceItemService,
         private ServiceCategoryService $categoryService,
         private HomeSectionService $homeSectionService,
     ) {}
@@ -27,6 +27,6 @@ class LayananController extends Controller
 
     public function show(string $slug): View
     {
-        return view('web.layanan-detail', ['service' => $this->layananService->findBySlug($slug)]);
+        return view('web.layanan-detail', ['service' => $this->serviceItemService->findBySlug($slug)]);
     }
 }

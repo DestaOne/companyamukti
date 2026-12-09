@@ -1,3 +1,4 @@
+{{-- Props: transparent (navbar tembus pandang di atas hero) --}}
 @props(['transparent' => false])
 
 @php

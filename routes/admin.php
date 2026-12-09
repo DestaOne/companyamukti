@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AboutController;
 use App\Http\Controllers\Admin\ActivityLogController;
 use App\Http\Controllers\Admin\BrandController;
 use App\Http\Controllers\Admin\CompanyProfileController;
@@ -10,7 +11,6 @@ use App\Http\Controllers\Admin\HomeServiceCardController;
 use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\ServiceCategoryController;
 use App\Http\Controllers\Admin\ServiceItemController;
-use App\Http\Controllers\Admin\TentangController;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
@@ -23,7 +23,7 @@ Route::middleware('auth')->prefix('admin')->name('admin.')->group(function () {
             Route::put('/{key}', 'update')->name('update');
         });
 
-    Route::get('tentang', [TentangController::class, 'index'])->name('tentang.index');
+    Route::get('tentang', [AboutController::class, 'index'])->name('tentang.index');
 
     Route::get('tentang/kontak', [CompanyProfileController::class, 'edit'])->name('company-profile.edit');
     Route::put('tentang/kontak', [CompanyProfileController::class, 'update'])->name('company-profile.update');

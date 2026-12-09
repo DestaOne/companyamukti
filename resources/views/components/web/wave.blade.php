@@ -1,3 +1,4 @@
+{{-- Props: variant (fill|lines), flip (dibalik vertikal) --}}
 @props(['variant' => 'fill', 'flip' => false])
 
 {{-- Ombak dekoratif. Warna mengikuti `currentColor`, atur lewat class text-* --}}
